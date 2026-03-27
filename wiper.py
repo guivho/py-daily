@@ -1,4 +1,4 @@
-# Time-stamp: <2026-02-24 13:43:09 wiper.py Guivho>
+# Time-stamp: <2026-03-27 19:54:05 wiper.py Guivho>
 
 import datetime
 import os
@@ -114,7 +114,7 @@ def main():
         keepdate = datetime.date.today() - datetime.timedelta(days = nrofdays)
         log.log(f"\n{p} {nrofdays=} keepdate={keepdate.strftime('%Y-%m-%d')}\n")
         c = wipe(p, keepdate, Counts())
-        log.log(f"\n// {p}{c}")
+        log.log(f"\n/ {p}{c}")
         totals.add(c)
     log.log(f'''
 Wiper totals:
