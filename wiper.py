@@ -1,4 +1,4 @@
-# Time-stamp: <2026-03-27 19:54:05 wiper.py Guivho>
+# Time-stamp: <2026-04-25 19:28:51 wiper.py Guivho>
 
 import datetime
 import os
@@ -117,7 +117,7 @@ def main():
         log.log(f"\n/ {p}{c}")
         totals.add(c)
     log.log(f'''
-Wiper totals:
+/ Wiper totals:
 {totals}''')
 
 if __name__ == '__main__':
