@@ -1,4 +1,4 @@
-# Time-stamp: <2026-08-02 18:41:42 picknrs.py Guivho>
+# Time-stamp: <2026-08-02 19:21:04 picknrs.py Guivho>
 
 """
 This script gets random nrs from Random.org for amy of the
@@ -22,19 +22,19 @@ defs = {
 keys = list(defs.keys())
 vals = list(defs.values())
 
-#pick random nrs via random.org
+# pick random nrs via random.org
 def gofor(defNr=0, nrOfPlays=2):
     url = (f"https://random.org/quick-pick/?tickets={nrOfPlays}&lottery={vals[defNr].split(';')[1]}",
            f"https://www.random.org/integers/?num={nrOfPlays}&min=0&max=999&col=1&base=10&format=html&rnd=new"
            )[keys[defNr] == "Pick3"];
-    #print(f"defNr={defNr} {keys[defNr]} {url}")
+    # print(f"defNr={defNr} {keys[defNr]} {url}")
     response = requests.get(url)
     soup = BeautifulSoup(response.content, 'html.parser')
     #print(soup)
     nrs = soup.find('pre', class_='data')
     return nrs.text.strip()
 
-#play one of the defined games, specified by its index in defs
+# play one of the defined games, specified by its index in defs
 def play(defNr):
     commonNrOfGrids = vals[defNr].split(';')[0]
     nrOfPlays = input(f"Picking {keys[defNr]} - Nr of grids? [{commonNrOfGrids}]> ") or commonNrOfGrids
