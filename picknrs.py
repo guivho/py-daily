@@ -1,4 +1,4 @@
-# Time-stamp: <2025-08-07 17:54:29 picknrs.py Guivho>
+# Time-stamp: <2026-08-02 18:41:42 picknrs.py Guivho>
 
 """
 This script gets random nrs from Random.org for amy of the
@@ -13,9 +13,9 @@ from bs4 import BeautifulSoup
 # that will serve as user game selection character
 # the value format is defined by random.org
 defs = {
-    "Euromillions" : "4;5x50.2x12",
-    "euroDreams" : "4;6x40.1x5",
-    "Lotto" : "7;6x45.0x0",
+    "Euromillions" : "2;5x50.2x12",
+    "euroDreams" : "2;6x40.1x5",
+    "Lotto" : "4;6x45.0x0",
     "Viking" : "1;6x48.1x5",
     "Pick3": "1;1x9.1x9"
 };
