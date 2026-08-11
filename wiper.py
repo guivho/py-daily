@@ -1,4 +1,4 @@
-# Time-stamp: <2026-04-25 19:28:51 wiper.py Guivho>
+# Time-stamp: <2026-08-11 08:56:15 wiper.py Guivho>
 
 import datetime
 import os
@@ -82,8 +82,8 @@ def wipe(p, keepdate, counts):
                 else:
                     counts.nrsubwipd += 1
                     m = '-'
-            log.log(f"{md} {m} {ps} {exc}")
-        # wipe eligeable files
+                    log.log(f"{md} {m} {ps} {exc}")
+                    # wipe eligeable files
         files = [item for item in items if os.path.isfile(os.path.join(p,item))]
         for f in files:
             counts.nroffiles += 1
@@ -104,7 +104,7 @@ def wipe(p, keepdate, counts):
                     counts.nrfilwipd += 1
                     counts.nrofbytes += fs
                     w = '-'
-            log.log(f"{m} {w} ..\\{f} {exc}")
+                    log.log(f"{m} {w} ..\\{f} {exc}")
         return counts
 
 def main():
@@ -116,7 +116,7 @@ def main():
         c = wipe(p, keepdate, Counts())
         log.log(f"\n/ {p}{c}")
         totals.add(c)
-    log.log(f'''
+        log.log(f'''
 / Wiper totals:
 {totals}''')
 
