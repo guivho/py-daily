@@ -1,4 +1,4 @@
-# Time-stamp: <2025-08-08 08:49:06 p3.py Guivho>
+# Time-stamp: <2026-09-14 21:26:49 p3.py Guivho>
 
 """
 
@@ -38,7 +38,7 @@ def hms(time=''):
 
 class Log:
 
-    logdir = r"c:\logs";
+    logdir = r"c:\users\guivho\_logs";
 
     def __init__(self, suffix):
         self.name = os.path.join(self.logdir, f"{ymd()}_{suffix}.log")

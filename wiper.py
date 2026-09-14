@@ -1,4 +1,4 @@
-# Time-stamp: <2026-08-21 14:47:43 wiper.py Guivho>
+# Time-stamp: <2026-09-14 17:37:48 wiper.py Guivho>
 
 import datetime
 import os
@@ -40,11 +40,11 @@ class Counts:
 '''
 
 sp = {
-    r"c:\guivho\_downloads": 7,
-    r"c:\guivho\_logs": 7,
-    r"c:\guivho\_screenshots": 4,
-    r"c:\guivho\_yots": 7,
-    r"c:\guivho\appdata\local\temp": 1,
+    r"c:\users\guivho\_downloads": 7,
+    r"c:\users\guivho\_logs": 7,
+    r"c:\users\guivho\_screenshots": 4,
+    r"c:\users\guivho\_yots": 7,
+    r"c:\users\guivho\appdata\local\temp": 1,
     r"c:\windows\temp": 2,
 }
 

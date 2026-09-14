@@ -1,4 +1,4 @@
-# Time-stamp: <2026-01-06 19:14:39 renamer.py Guivho>
+# Time-stamp: <2026-09-14 17:36:02 renamer.py Guivho>
 
 import datetime
 import os
@@ -9,8 +9,8 @@ import p3
 ZERO = "_00"
 ROOT = r"c:\Users\guivho\onedrive"
 HOME = os.path.join(ROOT, ZERO)
-DOWN = r"c:\guivho\_Downloads"
-SHOT = r"c:\guivho\_Screenshots"
+DOWN = r"c:\Users\guivho\_Downloads"
+SHOT = r"c:\Users\guivho\_Screenshots"
 
 SCANDIRS = (
 DOWN,
