@@ -1,4 +1,4 @@
-# Time-stamp: <2026-09-14 21:26:49 p3.py Guivho>
+# Time-stamp: <2026-11-17 13:18:08 p3.py Guivho>
 
 """
 
@@ -53,6 +53,10 @@ class Log:
     def log(self, tekst):
         with open(self.name, "a", encoding='utf-8') as handle:
             handle.write(f"{hms()} {tekst[:]}\n")
+
+    def skip(self):
+        with open(self.name, "a", encoding='utf-8') as handle:
+            handle.write(f"\n")
 
 
 if __name__ == "__main__":

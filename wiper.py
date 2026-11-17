@@ -1,4 +1,4 @@
-# Time-stamp: <2026-09-14 17:37:48 wiper.py Guivho>
+# Time-stamp: <2026-11-17 13:55:15 wiper.py Guivho>
 
 import datetime
 import os
@@ -52,11 +52,12 @@ log = p3.Log("wip")
 
 def wipe(p, keepdate, counts):
     md = (datetime.datetime.fromtimestamp(os.path.getmtime(p))).date()
-    log.log(f"\n{md} > {p}")
+    log.skip()
+    log.log(f"{md} > {p}")
     try:
         items = os.listdir(p)
     except PermissionError as permerr:
-        log.log(f"\n{p} => PermissionError")
+        log.log(f"{p} => PermissionError")
         counts.recursers += 1
         return counts
     else:
@@ -104,22 +105,22 @@ def wipe(p, keepdate, counts):
                     counts.nrfilwipd += 1
                     counts.nrofbytes += fs
                     w = '-'
-                    log.log(f"{m} {w} ..\\{f} {exc}")
+            log.log(f"{m} {w} ..\\{f} {exc}")
         return counts
 
 def main():
-    log.log(f"wiper log started at {p3.yso()} {p3.hms()}")
+    log.log(f"Wiper log started at {p3.yso()} {p3.hms()}")
     totals = Counts()
     for p, nrofdays in sp.items():
         keepdate = datetime.date.today() - datetime.timedelta(days = nrofdays)
-        log.log(f"\n{p} {nrofdays=} keepdate={keepdate.strftime('%Y-%m-%d')}\n")
+        log.skip()
+        log.log(f"{p} {nrofdays=} keepdate={keepdate.strftime('%Y-%m-%d')}")
         c = wipe(p, keepdate, Counts())
-        log.log(f"\n; {p}{c}")
+        log.log(f"; {p}{c}")
         totals.add(c)
 
-    log.log(f'''
-;; Wiper totals:
-{totals}''')
+    log.skip()
+    log.log(f"Wiper totals:{totals}")
 
 if __name__ == '__main__':
     main()
