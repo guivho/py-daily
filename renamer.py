@@ -1,10 +1,10 @@
-# Time-stamp: <2026-09-14 17:36:02 renamer.py Guivho>
+# Time-stamp: <2026-12-15 11:04:11 renamer.py Guivho>
 
-import datetime
 import os
 import re
 import time
 import p3
+from datetime import datetime
 
 ZERO = "_00"
 ROOT = r"c:\Users\guivho\onedrive"
@@ -19,7 +19,7 @@ ROOT,
 )
 
 regexes = [
-    re.compile(r"Scan - (\d\d\d\d)-(\d\d)-(\d\d) (\d\d)_(\d\d)_(\d\d).(.*)"),
+    re.compile(r"Scan Doc (\d\d\d\d)-(\d\d)-(\d\d)(.*)"),
     re.compile(r"kasticket_\d+_(\d\d)-(\d\d)-(\d\d\d\d) (\d\d)-(\d\d).(.*)"),
     re.compile(r"Sc([hr]).*(\d{4})\-?(\d{2})\-?(\d{2})[\- ](\d{6})\.(png.*)"),
 ]
@@ -43,11 +43,14 @@ def inspect(log, dir, descend = False, ri = 0):
             g = m.groups()
             match ri:
                 case 0:
-                    to = f"{g[0]}{g[1]}{g[2]} {g[3]}{g[4]}{g[5]} scn.{g[6]}"
+                    full_path = os.path.join(dir, f)
+                    ts = os.path.getmtime(full_path)
+                    ext = os.path.splitext(f)[1]
+                    to = f"{datetime.fromtimestamp(ts).strftime('%Y%m%d %H%M%S')}{ext}"
                 case 1:
-                    to = f"{g[2]}{g[1]}{g[0]} {g[3]}{g[4]} tck.{g[5]}"
+                    to = f"{g[2]}{g[1]}{g[0]} {g[3]}{g[4]}.{g[5]}"
                 case _:
-                    to = f"{g[1]}{g[2]}{g[3]} {g[4]} {g[0]}.{g[5]}"
+                    to = f"{g[1]}{g[2]}{g[3]} {g[4]}{g[0]}.{g[5]}"
             log.log(f"{os.path.join(dir, f)} \n\t\t {os.path.join(dest[ri], to)}\n")
             os.rename(os.path.join(dir, f), os.path.join(dest[ri], to))
 
