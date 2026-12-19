@@ -1,4 +1,4 @@
-# Time-stamp: <2026-12-15 11:04:11 renamer.py Guivho>
+# Time-stamp: <2026-12-19 10:54:27 renamer.py Guivho>
 
 import os
 import re
@@ -19,8 +19,11 @@ ROOT,
 )
 
 regexes = [
-    re.compile(r"Scan Doc (\d\d\d\d)-(\d\d)-(\d\d)(.*)"),
+    #tickets scanned by gsm
+    re.compile(r"Scan - (\d\d\d\d)-(\d\d)-(\d\d)(.*)"),
+    #ticket from colruyt via mail
     re.compile(r"kasticket_\d+_(\d\d)-(\d\d)-(\d\d\d\d) (\d\d)-(\d\d).(.*)"),
+    #apparently screenshot png's but probably not used (since I use sharex)
     re.compile(r"Sc([hr]).*(\d{4})\-?(\d{2})\-?(\d{2})[\- ](\d{6})\.(png.*)"),
 ]
 
@@ -43,11 +46,13 @@ def inspect(log, dir, descend = False, ri = 0):
             g = m.groups()
             match ri:
                 case 0:
+                    # here we use the timestamp from the file, set at capture time on mobile
                     full_path = os.path.join(dir, f)
                     ts = os.path.getmtime(full_path)
                     ext = os.path.splitext(f)[1]
                     to = f"{datetime.fromtimestamp(ts).strftime('%Y%m%d %H%M%S')}{ext}"
                 case 1:
+                    # here we use the date and time specified in the ticket name by colruyt
                     to = f"{g[2]}{g[1]}{g[0]} {g[3]}{g[4]}.{g[5]}"
                 case _:
                     to = f"{g[1]}{g[2]}{g[3]} {g[4]}{g[0]}.{g[5]}"
